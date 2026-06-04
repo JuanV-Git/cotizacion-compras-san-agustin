@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud de Información | Bo Partner</title>
+  <meta name="description"
+    content="Solicitud de vistas SQL del ERP Presea para integración, análisis de producción, costos y trazabilidad de consumos para Pinturas San Agustín.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos de Impresión A4 — Compacto para 4 páginas */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+      * {
+        box-shadow: none !important;
+        transition: none !important;
+      }
+      body {
+        background-color: white !important;
+        color: black !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
+      }
+      header, footer, .hero, .doc-sidebar, #theme-toggle, .print-actions, .badge {
+        display: none !important;
+      }
+      .section-padding {
+        padding: 0 !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .doc-layout {
+        display: block !important;
+        margin: 0 !important;
+        gap: 0 !important;
+      }
+      .doc-content {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+        min-height: unset !important;
+      }
+      /* Mostrar TODAS las secciones al imprimir, sin ocultar ninguna */
+      .doc-section {
+        display: block !important;
+        margin-bottom: 6px !important;
+      }
+      .doc-section h2 {
+        font-size: 10pt !important;
+        font-weight: 800 !important;
+        margin: 10px 0 4px 0 !important;
+        padding: 3px 6px !important;
+        background-color: #222 !important;
+        color: white !important;
+        border: none !important;
+        page-break-before: auto;
+        page-break-after: avoid;
+      }
+      .doc-section > p {
+        font-size: 7.5pt !important;
+        margin: 0 0 4px 0 !important;
+        color: #555 !important;
+      }
+      /* Tarjetas de vistas muy compactas */
+      .view-card {
+        border: 1px solid #bbb !important;
+        background-color: white !important;
+        margin-bottom: 5px !important;
+        padding: 5px 8px !important;
+        page-break-inside: avoid !important;
+      }
+      .view-card:hover {
+        transform: none !important;
+      }
+      .module-badge {
+        font-size: 6pt !important;
+        padding: 1px 4px !important;
+        margin-bottom: 2px !important;
+        background-color: #eee !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+      }
+      .view-card h3 {
+        font-size: 8.5pt !important;
+        color: black !important;
+        font-weight: 700 !important;
+        margin: 2px 0 2px 0 !important;
+      }
+      .view-purpose {
+        font-size: 7pt !important;
+        color: #555 !important;
+        margin-bottom: 4px !important;
+        font-style: italic !important;
+      }
+      /* Grid de campos muy denso — 3 columnas */
+      .fields-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 3px !important;
+        background-color: #f8f8f8 !important;
+        border: 1px solid #ddd !important;
+        padding: 4px !important;
+        border-radius: 0 !important;
+      }
+      .field-item {
+        background-color: white !important;
+        border: 1px solid #e0e0e0 !important;
+        padding: 2px 4px !important;
+        font-size: 6.5pt !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid !important;
+      }
+      .field-desc {
+        font-size: 5.5pt !important;
+        color: #666 !important;
+        margin-top: 1px !important;
+      }
+      .view-card > p:last-of-type {
+        font-size: 6pt !important;
+        color: #777 !important;
+        margin-top: 3px !important;
+      }
+      /* Tabla de conexiones compacta */
+      .doc-blockquote {
+        background-color: #f5f5f5 !important;
+        border-left: 3px solid black !important;
+        color: black !important;
+        padding: 4px 8px !important;
+        margin: 4px 0 !important;
+        font-size: 7pt !important;
+      }
+      .doc-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 7.5pt !important;
+        margin-bottom: 6px !important;
+      }
+      .doc-table th {
+        background-color: #222 !important;
+        color: white !important;
+        padding: 3px 6px !important;
+        font-size: 7.5pt !important;
+        border: 1px solid #999 !important;
+      }
+      .doc-table td {
+        padding: 3px 6px !important;
+        border: 1px solid #ccc !important;
+        font-size: 7.5pt !important;
+      }
+      .doc-table tr:nth-child(even) td {
+        background-color: #fafafa !important;
+      }
+      code {
+        font-size: 6.5pt !important;
+        background-color: #eee !important;
+        padding: 0 2px !important;
+      }
+    }
+
+    .view-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+    }
+    .view-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .view-card h3 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .view-purpose {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+      background-color: var(--bg-tertiary);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+    .field-item {
+      font-family: monospace;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-secondary);
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+    .field-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .module-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logos-wrapper">
+        <a href="index.html" style="display: flex; align-items: center; gap: 20px; text-decoration: none;">
+          <img class="logo-item" src="Logo San Agustin.png" alt="Pinturas San Agustín" id="logo-san-agustin">
+          <div class="logo-separator"></div>
+          <img class="logo-item" src="Logo BO Partners.jpeg" alt="Bo Partner" id="logo-bo-partner">
+        </a>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link">Propuesta</a>
+        <a href="costos.html" class="nav-link">5 Variables de Costos</a>
+        <a href="solicitud-informacion.html" class="nav-link active">Solicitud de Info</a>
+        <a href="declaracion-confidencialidad.html" class="nav-link">Confidencialidad</a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Cambiar tema de color"
+          title="Alternar Modo Oscuro/Claro">
+          <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 60px 0 40px 0;">
+    <div class="container">
+      <span class="badge">REQUERIMIENTOS TÉCNICOS</span>
+      <h1>Solicitud de Vistas SQL</h1>
+      <p style="margin-bottom: 0;">
+        Estructura de vistas requeridas sobre el motor SQL Server del ERP Presea para procesos de producción, costos, stock y ventas.
+      </p>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="section-padding" style="padding-top: 20px;">
+    <div class="container">
+      
+      <!-- Acciones de Impresión -->
+      <div class="print-actions" style="display: flex; justify-content: flex-end; margin-bottom: 20px; gap: 12px;">
+        <button class="btn-secondary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-color); padding: 10px 20px; font-size: 14px; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-smooth);">
+          <span>🖨️</span> Imprimir Todo en A4 / Guardar PDF
+        </button>
+      </div>
+      
+      <div class="doc-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="doc-sidebar">
+          <button class="doc-sidebar-btn active" onclick="showSection('conexion')">
+            <span>🔌</span> I. Datos de Conexión
+          </button>
+          <button class="doc-sidebar-btn" onclick="showSection('prod-modulo')">
+            <span>🏭</span> Mód. Producción (V1-5)
+          </button>
+          <button class="doc-sidebar-btn" onclick="showSection('stock-modulo')">
+            <span>📦</span> Mód. Stock (V6-8)
+          </button>
+          <button class="doc-sidebar-btn" onclick="showSection('ventas-modulo')">
+            <span>📈</span> Mód. Ventas (V9-14)
+          </button>
+          <button class="doc-sidebar-btn" onclick="showSection('compras-modulo')">
+            <span>🛒</span> Mód. Compras (V15-18)
+          </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="doc-content">
+          
+          <!-- I. Datos de Conexión -->
+          <div id="conexion" class="doc-section active">
+            <h2>I. Datos de Conexión y Acceso Requeridos</h2>
+            <p>
+              Para iniciar la integración y el proceso de extracción analítica, solicitamos al área de TI / Sistemas nos provea los siguientes accesos al motor SQL Server:
+            </p>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Parámetro</th>
+                  <th>Valor / Acción Requerida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Servidor / Host</strong></td>
+                  <td>IP pública o nombre del servidor SQL Server</td>
+                </tr>
+                <tr>
+                  <td><strong>Puerto</strong></td>
+                  <td>Por defecto: <code>1433</code> (o el correspondiente)</td>
+                </tr>
+                <tr>
+                  <td><strong>Base de Datos</strong></td>
+                  <td>Nombre de la base de datos de producción o réplica de reportes</td>
+                </tr>
+                <tr>
+                  <td><strong>Usuario SQL</strong></td>
+                  <td>Usuario con permisos estrictamente de solo lectura (<code>SELECT</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Contraseña</strong></td>
+                  <td>Credencial de seguridad asociada</td>
+                </tr>
+                <tr>
+                  <td><strong>Habilitación de Red</strong></td>
+                  <td>Configuración de firewall para permitir la IP local del Analista de Compras</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="doc-blockquote">
+              <strong>🔒 Nota de Seguridad:</strong> Las vistas de solo lectura garantizan que no se altere ningún dato transaccional del ERP, protegiendo al 100% la integridad operativa de Pinturas San Agustín.
+            </div>
+          </div>
+
+          <!-- Módulo Producción -->
+          <div id="prod-modulo" class="doc-section">
+            <h2>Módulo: Producción y Fórmulas</h2>
+            <p>Monitoreo de fórmulas maestras, órdenes lanzadas a fábrica, consumos de pesaje en reactores, tiempos operativos y control de calidad.</p>
+
+            <!-- Vista 1 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--primary-light); color: var(--primary);">BOM / Fórmulas</span>
+              <h3>Vista 1: Maestro de Fórmulas y Recetas (BOM)</h3>
+              <p class="view-purpose">Muestra la estructura teórica y proporciones químicas estándar para la fabricación de cada pintura.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Formula / Cod_Formula<span class="field-desc">Identificador único de la receta</span></div>
+                <div class="field-item">Cod_Producto_Terminado<span class="field-desc">Código de pintura base o terminada</span></div>
+                <div class="field-item">Descripcion_Producto<span class="field-desc">Nombre comercial o técnico del producto</span></div>
+                <div class="field-item">Version_Formula<span class="field-desc">Número de revisión por cambios o ajustes</span></div>
+                <div class="field-item">Cantidad_Base_Formula<span class="field-desc">Lote estándar base (ej: 1,000 L)</span></div>
+                <div class="field-item">Unidad_Medida_Base<span class="field-desc">Litros o Kilogramos</span></div>
+                <div class="field-item">Cod_Materia_Prima / Cod_Insumo<span class="field-desc">Código de pigmento, resina, etc.</span></div>
+                <div class="field-item">Descripcion_Materia_Prima<span class="field-desc">Nombre del componente</span></div>
+                <div class="field-item">Cantidad_Teorica_Insumo<span class="field-desc">Cantidad exacta para la base</span></div>
+                <div class="field-item">Unidad_Medida_Insumo<span class="field-desc">Kg o L</span></div>
+                <div class="field-item">Porcentaje_Merma_Teorica<span class="field-desc">Margen de pérdida técnica esperada</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 2 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--primary-light); color: var(--primary);">Cabecera OP</span>
+              <h3>Vista 2: Órdenes de Producción (Cabecera)</h3>
+              <p class="view-purpose">Estado general y planificación de las órdenes de fabricación emitidas a planta.</p>
+              <div class="fields-grid">
+                <div class="field-item">Nro_Orden_Produccion (OP)<span class="field-desc">Número correlativo único de la orden</span></div>
+                <div class="field-item">Estado_OP<span class="field-desc">Planificada, En Proceso, Terminada, etc.</span></div>
+                <div class="field-item">Cod_Producto_A_Fabricar<span class="field-desc">Código de la pintura</span></div>
+                <div class="field-item">Cantidad_Programada<span class="field-desc">Volumen planificado a fabricar</span></div>
+                <div class="field-item">Cantidad_Producida_Real<span class="field-desc">Volumen envasado final</span></div>
+                <div class="field-item">Fecha_Emision_OP<span class="field-desc">Fecha de creación de la orden</span></div>
+                <div class="field-item">Fecha_Inicio_Real<span class="field-desc">Fecha/hora de inicio de mezcla</span></div>
+                <div class="field-item">Fecha_Fin_Real<span class="field-desc">Fecha/hora de cierre del lote</span></div>
+                <div class="field-item">Cod_Linea_Produccion / Cod_Tanque<span class="field-desc">Reactor o tanque mezclador</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 3 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--primary-light); color: var(--primary);">Consumos MP</span>
+              <h3>Vista 3: Consumo de Materias Primas (Detalle Real)</h3>
+              <p class="view-purpose">Cruza lo planificado por fórmula contra los pesajes y despachos reales de los operarios en planta.</p>
+              <div class="fields-grid">
+                <div class="field-item">Nro_Orden_Produccion (OP)<span class="field-desc">Vínculo con cabecera de producción</span></div>
+                <div class="field-item">Cod_Materia_Prima<span class="field-desc">Código del insumo consumido</span></div>
+                <div class="field-item">Descripcion_Materia_Prima<span class="field-desc">Nombre del insumo</span></div>
+                <div class="field-item">Nro_Lote_Materia_Prima<span class="field-desc">Lote del proveedor (clave para trazabilidad)</span></div>
+                <div class="field-item">Cantidad_Teorica_A_Consumir<span class="field-desc">Consumo esperado por tamaño de OP</span></div>
+                <div class="field-item">Cantidad_Real_Consumida<span class="field-desc">Cantidad física real pesada/cargada</span></div>
+                <div class="field-item">Unidad_Medida<span class="field-desc">Kg o L</span></div>
+                <div class="field-item">Desviacion_Consumo<span class="field-desc">Cálculo: Real - Teórico</span></div>
+                <div class="field-item">Costo_Unitario_Materia_Prima<span class="field-desc">Valoración al momento del consumo</span></div>
+                <div class="field-item">Cod_Deposito_Origen<span class="field-desc">Bodega de descuento de stock</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 4 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--primary-light); color: var(--primary);">Eficiencia</span>
+              <h3>Vista 4: Tiempos y Procesos (Rutas de Fabricación)</h3>
+              <p class="view-purpose">Mide la eficiencia de tiempos por etapa productiva (Dispersión, Molienda, Ajuste, Envasado).</p>
+              <div class="fields-grid">
+                <div class="field-item">Nro_Orden_Produccion (OP)<span class="field-desc">Vínculo principal</span></div>
+                <div class="field-item">Cod_Etapa / Nro_Paso<span class="field-desc">Secuencia de etapa (ej: 10, 20, 30)</span></div>
+                <div class="field-item">Descripcion_Etapa<span class="field-desc">Nombre del proceso operativo</span></div>
+                <div class="field-item">Cod_Operario / Cod_Legajo<span class="field-desc">Identificación del responsable</span></div>
+                <div class="field-item">Tiempo_Estandar_Horas<span class="field-desc">Tiempo teórico estipulado</span></div>
+                <div class="field-item">Tiempo_Real_Horas<span class="field-desc">Tiempo cronometrado real</span></div>
+                <div class="field-item">Fecha_Hora_Inicio_Etapa<span class="field-desc">Inicio del paso</span></div>
+                <div class="field-item">Fecha_Hora_Fin_Etapa<span class="field-desc">Fin del paso</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 5 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--primary-light); color: var(--primary);">Calidad</span>
+              <h3>Vista 5: Control de Calidad, Mermas y Scrap</h3>
+              <p class="view-purpose">Información de aprobaciones de laboratorio y mermas físicas de pintura.</p>
+              <div class="fields-grid">
+                <div class="field-item">Nro_Orden_Produccion (OP)<span class="field-desc">Vínculo principal</span></div>
+                <div class="field-item">Nro_Lote_Producto_Terminado<span class="field-desc">Lote asignado al envasado final</span></div>
+                <div class="field-item">Estado_Calidad<span class="field-desc">Aprobado, Rechazado, Retenido</span></div>
+                <div class="field-item">Cantidad_Scrap_Merma_Real<span class="field-desc">Volumen de pintura perdida (ej: lodos)</span></div>
+                <div class="field-item">Cod_Motivo_Merma<span class="field-desc">Causa identificada del descarte</span></div>
+                <div class="field-item">Muestra_Ajustada (Si/No)<span class="field-desc">¿Requirió aditivos extra en laboratorio?</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Módulo Stock -->
+          <div id="stock-modulo" class="doc-section">
+            <h2>Módulo: Stock / Inventarios</h2>
+            <p>Consulta de existencias físicas reales, pedidos pendientes, reservas de OP, maestro de artículos y auditoría de movimientos de stock.</p>
+
+            <!-- Vista 6 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-medium-bg); color: var(--urgency-medium);">Existencias</span>
+              <h3>Vista 6: Stock – Ficha de Stock Actual</h3>
+              <p class="view-purpose">Foto instantánea de las existencias por depósito y sector.</p>
+              <div class="fields-grid">
+                <div class="field-item">Codigo_Articulo<span class="field-desc">Código único de inventario</span></div>
+                <div class="field-item">Descripcion_Articulo<span class="field-desc">Nombre completo del producto/insumo</span></div>
+                <div class="field-item">Unidad_Medida<span class="field-desc">Unidad base (Kg, L, U)</span></div>
+                <div class="field-item">Cantidad_Stock_Fisico<span class="field-desc">Existencia real física</span></div>
+                <div class="field-item">Cantidad_Pendiente_Arribo<span class="field-desc">Stock comprado pendiente de ingreso</span></div>
+                <div class="field-item">Cantidad_Reservada_Orden_Produccion<span class="field-desc">Asignado a OPs abiertas</span></div>
+                <div class="field-item">Estado_Articulo<span class="field-desc">Activo, Suspendido, Obsoleto</span></div>
+                <div class="field-item">Id_Deposito<span class="field-desc">Identificador del almacén</span></div>
+                <div class="field-item">Id_Sector<span class="field-desc">Ubicación exacta (pasillo, rack, etc.)</span></div>
+                <div class="field-item">Descripcion_Deposito<span class="field-desc">Nombre del almacén</span></div>
+              </div>
+              <p style="margin-top: 12px; font-size: 11.5px; color: var(--text-muted);">* Toda otra clasificación disponible en tablas de stock nativas que TI considere relevante.</p>
+            </div>
+
+            <!-- Vista 7 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-medium-bg); color: var(--urgency-medium);">Catálogo</span>
+              <h3>Vista 7: Stock – ABM Artículos (Maestro de Productos)</h3>
+              <p class="view-purpose">Ficha maestra de todos los ítems y sus estructuras de clasificación.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Articulo<span class="field-desc">Código único</span></div>
+                <div class="field-item">Descripcion<span class="field-desc">Nombre del producto</span></div>
+                <div class="field-item">Niveles_Jerarquicos<span class="field-desc">Familias, Líneas de producto, etc.</span></div>
+                <div class="field-item">Unidad_Medida_Compra<span class="field-desc">Unidad estándar de compra</span></div>
+                <div class="field-item">Unidad_Medida_Venta<span class="field-desc">Unidad estándar de venta</span></div>
+                <div class="field-item">Unidad_Medida_Equivalente<span class="field-desc">Factor de conversión (ej. Kg a L)</span></div>
+              </div>
+              <p style="margin-top: 12px; font-size: 11.5px; color: var(--text-muted);">* Cualquier otro campo descriptivo o de clasificación comercial/técnica que utilice la empresa actualmente.</p>
+            </div>
+
+            <!-- Vista 8 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-medium-bg); color: var(--urgency-medium);">Movimientos</span>
+              <h3>Vista 8: Stock – Detalle de Comprobantes</h3>
+              <p class="view-purpose">Auditoría histórica de las entradas, salidas y transferencias de mercadería.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Comprobante<span class="field-desc">Fecha de emisión</span></div>
+                <div class="field-item">Fecha_Aplicacion<span class="field-desc">Fecha de registración efectiva</span></div>
+                <div class="field-item">Tipo_Transaccion / Descripcion_Tipo_Transaccion<span class="field-desc">Ajuste, Remito, Parte Producción, etc.</span></div>
+                <div class="field-item">Numero_Transaccion / Id_Transaccion<span class="field-desc">Nro correlativo de comprobante</span></div>
+                <div class="field-item">Id_Deposito / Descripcion_Zona_Sector<span class="field-desc">Ubicación afectada</span></div>
+                <div class="field-item">Id_Articulo / Descripcion_Articulo<span class="field-desc">Código e insumo</span></div>
+                <div class="field-item">Unidad_Medida<span class="field-desc">Unidad transada</span></div>
+                <div class="field-item">Cantidad<span class="field-desc">Volumen (positivo o negativo)</span></div>
+                <div class="field-item">Descripcion_Observaciones<span class="field-desc">Comentarios del operador</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Módulo Ventas -->
+          <div id="ventas-modulo" class="doc-section">
+            <h2>Módulo: Ventas</h2>
+            <p>Pedidos de clientes, movimientos de facturación detallados por ítems, maestro de clientes, vendedores, cuentas corrientes y costo de mercadería vendida.</p>
+
+            <!-- Vista 9 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Pedidos</span>
+              <h3>Vista 9: Ventas – Notas de Ventas (Pedidos)</h3>
+              <p class="view-purpose">Registro de solicitudes de clientes y su nivel de cumplimiento logístico.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Comprobante<span class="field-desc">Fecha de ingreso de pedido</span></div>
+                <div class="field-item">Fecha_Aplicacion / Fecha_Entrega_Solicitada<span class="field-desc">Fecha de entrega comprometida</span></div>
+                <div class="field-item">Tipo_Transaccion / Descripcion_Tipo_Transaccion<span class="field-desc">Nota de venta, preventa, etc.</span></div>
+                <div class="field-item">Numero_Transaccion / Id_Transaccion<span class="field-desc">Correlativo de pedido</span></div>
+                <div class="field-item">Id_Cliente / Nombre_Cliente<span class="field-desc">Razón social de cliente</span></div>
+                <div class="field-item">Id_Articulo_Servicio / Descripcion_Articulo_Servicio<span class="field-desc">Pintura/producto</span></div>
+                <div class="field-item">Unidad_Medida<span class="field-desc">Litros, Unidades</span></div>
+                <div class="field-item">Cantidad_Original<span class="field-desc">Lo solicitado por el cliente</span></div>
+                <div class="field-item">Precio_Unitario_Original<span class="field-desc">Precio pactado (neto)</span></div>
+                <div class="field-item">Cantidad_Recibida / Despachada<span class="field-desc">Cantidad enviada físicamente</span></div>
+                <div class="field-item">Cantidad_Facturada<span class="field-desc">Volumen facturado</span></div>
+                <div class="field-item">Monto_Facturado<span class="field-desc">Monto total facturado (neto)</span></div>
+                <div class="field-item">Estado<span class="field-desc">Pendiente, Parcial, Completa, Anulada</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 10 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Facturación</span>
+              <h3>Vista 10: Ventas – Movimientos Detallados</h3>
+              <p class="view-purpose">Apertura detallada de la facturación y ventas realizadas (ítems, precios e impuestos).</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Emision / Fecha_Vencimiento<span class="field-desc">Fecha contable y de cobro</span></div>
+                <div class="field-item">Tipo_Transaccion<span class="field-desc">Factura A, Factura B, Nota Crédito, etc.</span></div>
+                <div class="field-item">Id_Cliente / Detalle_Observaciones<span class="field-desc">Cliente y comentarios</span></div>
+                <div class="field-item">Empresa<span class="field-desc">Código de unidad de negocio o sociedad</span></div>
+                <div class="field-item">Id_Vendedor / Id_Asiento<span class="field-desc">Vendedor y enlace contable</span></div>
+                <div class="field-item">Importe_Neto / Impuestos<span class="field-desc">Neto y desglose de IVA y percepciones</span></div>
+                <div class="field-item">Id_Producto / Cantidad / Unidad_Medida / Precio_Unitario<span class="field-desc">Detalle por fila del producto</span></div>
+                <div class="field-item">Total_Neto / Total_Con_Impuestos<span class="field-desc">Totales monetarios en pesos</span></div>
+                <div class="field-item">Total_Neto_Moneda_Origen / Tipo_Cambio<span class="field-desc">Monedas extranjeras si aplica</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 11 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Clientes</span>
+              <h3>Vista 11: Ventas – Entidades Comerciales (Clientes)</h3>
+              <p class="view-purpose">Maestro de clientes y segmentaciones de mercado.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Cliente<span class="field-desc">Código único</span></div>
+                <div class="field-item">Razon_Social<span class="field-desc">Razón social</span></div>
+                <div class="field-item">Datos_Generales<span class="field-desc">Dirección, Localidad, CUIT, Cond. IVA</span></div>
+                <div class="field-item">Niveles_Jerarquicos<span class="field-desc">Segmentos comerciales y jerarquías</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 12 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Vendedores</span>
+              <h3>Vista 12: Ventas – Vendedores y Agentes Comerciales</h3>
+              <p class="view-purpose">Estructura del equipo de ventas.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Vendedor<span class="field-desc">Código de vendedor</span></div>
+                <div class="field-item">Razon_Social_Nombre<span class="field-desc">Nombre completo</span></div>
+                <div class="field-item">Datos_Completos<span class="field-desc">Contacto, zona geográfica asignada</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 13 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Precios y Costos</span>
+              <h3>Vista 13: Ventas – CMV / Listas de Precios y Costos</h3>
+              <p class="view-purpose">Evaluación de márgenes comerciales y costos vigentes por producto.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Lista_Precios / Descripcion_Lista<span class="field-desc">Listas comerciales</span></div>
+                <div class="field-item">Id_Articulo / Fecha_Vigencia<span class="field-desc">Producto y vigencia de precios</span></div>
+                <div class="field-item">Costo_Reposicion / Costo_PPV<span class="field-desc">Precio promedio ponderado de stock</span></div>
+                <div class="field-item">Descomposicion_Precio_Costo<span class="field-desc">Estructura de costos si aplica</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 14 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-low-bg); color: var(--urgency-low);">Cobranzas</span>
+              <h3>Vista 14: Ventas – Cuenta Corriente Clientes</h3>
+              <p class="view-purpose">Estado de la cartera de cobros, saldos pendientes y antigüedad de deuda.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Emision / Fecha_Vencimiento<span class="field-desc">Emisión y vencimiento del saldo</span></div>
+                <div class="field-item">Tipo_Transaccion<span class="field-desc">Documento de Venta vs Recibo de Caja</span></div>
+                <div class="field-item">Id_Cliente / Empresa / Id_Asiento<span class="field-desc">Cliente, sociedad y asiento</span></div>
+                <div class="field-item">Documento_Tipo / Numero_Documento<span class="field-desc">Factura, Recibo, etc.</span></div>
+                <div class="field-item">Importe_Original / Importe_Saldo_A_La_Fecha<span class="field-desc">Monto original y deuda remanente</span></div>
+                <div class="field-item">Moneda / Tipo_Cambio<span class="field-desc">Moneda origen y cambio</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Módulo Compras -->
+          <div id="compras-modulo" class="doc-section">
+            <h2>Módulo: Compras</h2>
+            <p>Órdenes de compra abiertas a proveedores de químicos/envases, movimientos detallados de gastos e insumos recibidos, maestros de proveedores y cuentas corrientes.</p>
+
+            <!-- Vista 15 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-high-bg); color: var(--urgency-high);">Órdenes</span>
+              <h3>Vista 15: Compras – Órdenes de Compra (OC)</h3>
+              <p class="view-purpose">Estado de abastecimiento y pedidos de materias primas a proveedores.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Comprobante<span class="field-desc">Emisión de la orden</span></div>
+                <div class="field-item">Fecha_Aplicacion / Fecha_Recepcion_Solicitada<span class="field-desc">Fecha comprometida de entrega</span></div>
+                <div class="field-item">Tipo_Transaccion / Numero_Transaccion<span class="field-desc">Tipo e ID de orden</span></div>
+                <div class="field-item">Id_Proveedor / Proveedor<span class="field-desc">Proveedor</span></div>
+                <div class="field-item">Id_Articulo_Servicio / Descripcion_Articulo_Servicio<span class="field-desc">Materia prima</span></div>
+                <div class="field-item">Unidad_Medida / Cantidad_Original<span class="field-desc">Unidad y volumen pedido</span></div>
+                <div class="field-item">Precio_Unitario_Original / Bonificaciones_Compra<span class="field-desc">Precio e ID de descuento</span></div>
+                <div class="field-item">Cantidad_Recibida / Cantidad_Facturada<span class="field-desc">Ingresos reales por remito e ingresos facturados</span></div>
+                <div class="field-item">Monto_Facturado<span class="field-desc">Total facturado</span></div>
+                <div class="field-item">Estado_OC<span class="field-desc">Pendiente, Parcial, Completa, Anulada</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 16 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-high-bg); color: var(--urgency-high);">Costos</span>
+              <h3>Vista 16: Compras – Detalle de Movimientos (Gastos)</h3>
+              <p class="view-purpose">Apertura de las transacciones históricas de compras y su impacto en costos.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Emision / Fecha_Vencimiento<span class="field-desc">Fechas de factura</span></div>
+                <div class="field-item">Tipo_Transaccion / Id_Proveedor / Detalle<span class="field-desc">Comprobante y proveedor</span></div>
+                <div class="field-item">Empresa / Id_Comprador / Id_Asiento<span class="field-desc">Sociedad, comprador y asiento</span></div>
+                <div class="field-item">Documento_Compra_Tipo / Numero_Documento_Compra<span class="field-desc">Factura de compra, etc.</span></div>
+                <div class="field-item">Importe_Neto / Bonificacion_Compra / Impuestos<span class="field-desc">Valores e impuestos de compra</span></div>
+                <div class="field-item">Id_Producto / Cantidad / Unidad_Medida / Precio_Unitario<span class="field-desc">Detalle del ítem comprado</span></div>
+                <div class="field-item">Total_Neto / Total_Con_Impuestos<span class="field-desc">Valores globales</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 17 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-high-bg); color: var(--urgency-high);">Proveedores</span>
+              <h3>Vista 17: Compras – Entidades Comerciales (Proveedores)</h3>
+              <p class="view-purpose">Ficha maestra de proveedores de químicos, envases y servicios.</p>
+              <div class="fields-grid">
+                <div class="field-item">Id_Proveedor<span class="field-desc">Código único</span></div>
+                <div class="field-item">Razon_Social<span class="field-desc">Razón social</span></div>
+                <div class="field-item">Datos_Generales<span class="field-desc">Dirección, CUIT, Cond. Impositiva</span></div>
+                <div class="field-item">Niveles_Jerarquicos<span class="field-desc">Jerarquías y clasificaciones nativas</span></div>
+              </div>
+            </div>
+
+            <!-- Vista 18 -->
+            <div class="view-card">
+              <span class="module-badge" style="background-color: var(--urgency-high-bg); color: var(--urgency-high);">Pagos</span>
+              <h3>Vista 18: Compras – Cuenta Corriente Proveedores</h3>
+              <p class="view-purpose">Estado de deudas de la empresa y trazabilidad de pagos.</p>
+              <div class="fields-grid">
+                <div class="field-item">Fecha_Emision / Fecha_Vencimiento<span class="field-desc">Emisión y vencimiento del pago</span></div>
+                <div class="field-item">Tipo_Transaccion<span class="field-desc">Factura de Compra vs Orden de Pago</span></div>
+                <div class="field-item">Id_Proveedor / Empresa / Id_Asiento<span class="field-desc">Proveedor, sociedad y asiento</span></div>
+                <div class="field-item">Documento_Tipo / Numero_Documento<span class="field-desc">Comprobante</span></div>
+                <div class="field-item">Importe_Original / Importe_Saldo_A_La_Fecha<span class="field-desc">Monto original y deuda remanente</span></div>
+                <div class="field-item">Moneda / Tipo_Cambio<span class="field-desc">Moneda original y conversión</span></div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Propuesta de Servicios Profesionales para Pinturas San Agustín y Bo Partner</p>
+      <p style="font-size: 12px; margin-top: 8px;">&copy; 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mostrar sección activa en el layout de documentos
+    function showSection(sectionId) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.doc-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Desactivar todos los botones de la barra lateral
+      document.querySelectorAll('.doc-sidebar-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Activar la sección seleccionada
+      document.getElementById(sectionId).classList.add('active');
+
+      // Activar el botón correspondiente
+      const activeBtn = Array.from(document.querySelectorAll('.doc-sidebar-btn')).find(btn => 
+        btn.getAttribute('onclick').includes(sectionId)
+      );
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Desplazarse suavemente al inicio del contenedor
+      document.querySelector('.doc-content').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
+
+    // Control de Modo Oscuro
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+      if (newTheme === 'dark') {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>`;
+      } else {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>`;
+      }
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Cargar preferencia guardada
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      if (savedTheme === 'dark') {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>`;
+      }
+    }
+  </script>
+
+</body>
+
+</html>

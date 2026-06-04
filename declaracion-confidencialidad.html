@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compromiso de Confidencialidad | Bo Partner</title>
+  <meta name="description"
+    content="Compromiso formal de confidencialidad y no divulgación de información firmado por el Ing. Juan Jose Vera en favor de Pinturas San Agustín.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos específicos para la visualización del documento tipo hoja física */
+    .paper-preview-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    
+    .paper-page {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 60px 80px;
+      box-shadow: var(--shadow-premium);
+      position: relative;
+      transition: var(--transition-smooth);
+      color: var(--text-primary);
+    }
+    
+    .paper-title {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 15px;
+    }
+    
+    .paper-body {
+      font-size: 14.5px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    
+    .paper-body p {
+      margin-bottom: 20px;
+    }
+    
+    .clause-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 30px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    
+    .signature-area {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 320px;
+      border-top: 1px dashed var(--text-muted);
+      padding-top: 15px;
+    }
+    
+    .print-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    
+    .btn-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Ajustes específicos para impresión A4 */
+    @media print {
+      @page {
+        size: A4;
+        margin: 25mm 20mm 20mm 20mm;
+      }
+      
+      body {
+        background-color: white !important;
+        color: black !important;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt !important;
+      }
+      
+      header, footer, .hero, .print-actions, .badge, #theme-toggle {
+        display: none !important;
+      }
+      
+      .paper-preview-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      
+      .paper-page {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background-color: white !important;
+        color: black !important;
+      }
+      
+      .paper-title {
+        color: black !important;
+        border-bottom-color: black !important;
+        font-size: 16pt !important;
+        margin-bottom: 25pt !important;
+      }
+      
+      .clause-title {
+        color: black !important;
+        font-size: 12pt !important;
+        margin-top: 20pt !important;
+      }
+      
+      .paper-body {
+        font-size: 11.5pt !important;
+        line-height: 1.6 !important;
+      }
+      
+      .signature-area {
+        margin-top: 50pt !important;
+        color: black !important;
+        border-top-color: black !important;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .paper-page {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logos-wrapper">
+        <a href="index.html" style="display: flex; align-items: center; gap: 20px; text-decoration: none;">
+          <img class="logo-item" src="Logo San Agustin.png" alt="Pinturas San Agustín" id="logo-san-agustin">
+          <div class="logo-separator"></div>
+          <img class="logo-item" src="Logo BO Partners.jpeg" alt="Bo Partner" id="logo-bo-partner">
+        </a>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-link">Propuesta</a>
+        <a href="costos.html" class="nav-link">5 Variables de Costos</a>
+        <a href="solicitud-informacion.html" class="nav-link">Solicitud de Info</a>
+        <a href="declaracion-confidencialidad.html" class="nav-link active">Confidencialidad</a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Cambiar tema de color"
+          title="Alternar Modo Oscuro/Claro">
+          <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 60px 0 40px 0;">
+    <div class="container">
+      <span class="badge">DOCUMENTO FORMAL</span>
+      <h1>Compromiso de Confidencialidad</h1>
+      <p style="margin-bottom: 0;">
+        Declaración jurada y no divulgación de información operativa del ERP Presea.
+      </p>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="section-padding" style="padding-top: 20px;">
+    <div class="container">
+      
+      <div class="paper-preview-container">
+        
+        <!-- Acciones: Imprimir -->
+        <div class="print-actions">
+          <button class="btn-secondary" onclick="window.print()">
+            <span>🖨️</span> Imprimir en A4 / Guardar PDF
+          </button>
+          <a href="solicitud-informacion.html" class="btn-primary" style="text-decoration: none; font-size: 14px; padding: 10px 20px;">
+            Ver Vistas Solicitadas
+          </a>
+        </div>
+        
+        <!-- Hoja de Contrato -->
+        <article class="paper-page">
+          <h2 class="paper-title">Compromiso de Confidencialidad y No Divulgación de Información</h2>
+          
+          <div class="paper-body">
+            <p>
+              En la ciudad de Córdoba, a los 04 días del mes de Junio de 2026, el abajo firmante:
+            </p>
+            <p style="margin-left: 20px; font-weight: 700; font-size: 15.5px;">
+              Ing. Juan Jose Vera<br>
+              DNI: 26.178.603
+            </p>
+            <p>
+              (En adelante, denominado el <strong>"RECEPTOR"</strong>),
+            </p>
+            <p>
+              Asume de manera voluntaria el presente compromiso de confidencialidad en favor de <strong>Pinturas San Agustín</strong> (en adelante, denominada la <strong>"EMPRESA"</strong>), conforme a las siguientes cláusulas:
+            </p>
+            
+            <div class="clause-title">Primera: Objeto</div>
+            <p>
+              El RECEPTOR solicita acceso de solo lectura a la base de datos del ERP Presea de la EMPRESA con el único propósito de realizar el trabajo de investigación/análisis de procesos productivos, compras y stock. El presente documento garantiza que toda la información a la que tenga acceso será tratada bajo el más estricto secreto profesional.
+            </p>
+            
+            <div class="clause-title">Segunda: Definición de Información Confidencial</div>
+            <p>
+              Se considera "Información Confidencial" a todos los datos técnicos, fórmulas de productos (BOM), procesos de planta, costos de materias primas, listas de precios, datos personales o comerciales de clientes y proveedores, estados de cuentas corrientes, y cualquier otra información financiera o de inventario contenida en el ERP a la que el RECEPTOR tenga acceso directo o indirecto.
+            </p>
+            
+            <div class="clause-title">Tercera: Obligaciones del Receptor</div>
+            <p>
+              El RECEPTOR se compromete a:
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; list-style-type: square;">
+              <li style="margin-bottom: 8px;">Utilizar la Información Confidencial única y exclusivamente para los fines del trabajo autorizado, absteniéndose de darle cualquier otro uso.</li>
+              <li style="margin-bottom: 8px;">No divulgar, reproducir, publicar, transferir ni comunicar dicha información a terceros ajenos a la EMPRESA bajo ninguna circunstancia, ya sea por medios físicos, digitales, verbales o escritos.</li>
+              <li style="margin-bottom: 8px;">Implementar las medidas de seguridad lógicas necesarias en sus dispositivos para evitar el acceso no autorizado de terceros a las extracciones de datos (archivos Excel, CSV, PowerBI, etc.).</li>
+              <li style="margin-bottom: 8px;">No utilizar la información de manera maliciosa, en competencia desleal o en perjuicio de los intereses comerciales, reputacionales o industriales de la EMPRESA.</li>
+            </ul>
+            
+            <div class="clause-title">Cuarta: Vigencia</div>
+            <p>
+              Las obligaciones de confidencialidad asumidas en este documento comenzarán a regir a partir de la firma del presente y se mantendrán vigentes de forma indefinida, incluso después de finalizado el trabajo o la relación con la EMPRESA.
+            </p>
+            
+            <div class="clause-title">Quinta: Incumplimiento</div>
+            <p>
+              El incumplimiento de cualquiera de las obligaciones aquí previstas facultará a la EMPRESA a revocar de inmediato todos los accesos otorgados y a iniciar las acciones legales, civiles y/o penales correspondientes por daños, perjuicios y violación de secretos comerciales (según las leyes de propiedad intelectual y protección de datos vigentes).
+            </p>
+            
+            <p style="margin-top: 40px;">
+              En señal de plena conformidad y aceptación de los términos, se firma el presente documento.
+            </p>
+            
+            <div class="signature-area">
+              <span style="font-size: 13px; color: var(--text-muted); margin-bottom: 40px;">Firma del Receptor</span>
+              <strong>Aclaración:</strong> Ing. Juan Jose Vera<br>
+              <strong>DNI:</strong> 26.178.603
+            </div>
+            
+          </div>
+        </article>
+        
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Propuesta de Servicios Profesionales para Pinturas San Agustín y Bo Partner</p>
+      <p style="font-size: 12px; margin-top: 8px;">&copy; 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Control de Modo Oscuro
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+      if (newTheme === 'dark') {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>`;
+      } else {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>`;
+      }
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Cargar preferencia guardada
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      if (savedTheme === 'dark') {
+        themeIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>`;
+      }
+    }
+  </script>
+
+</body>
+
+</html>
